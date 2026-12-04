@@ -1,0 +1,1660 @@
+{
+ "version": "1.0.0",
+ "reference_run": "lab reference machine, 2026-11-11 (exp1, exp2) and 2026-12 (exp4, exp5)",
+ "note": "Tolerances are absolute unless rule is rel. 'info' items depend on hardware and are not graded.",
+ "checks": [
+  {
+   "id": "exp1.elliptic.n_nodes",
+   "experiment": "exp1",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "exact",
+   "ref": 203769,
+   "source": {
+    "file": "outputs/tables/exp1_results.json",
+    "path": "datasets.elliptic.info.n_nodes"
+   },
+   "desc": "Elliptic: transactions"
+  },
+  {
+   "id": "exp1.elliptic.n_edges",
+   "experiment": "exp1",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "exact",
+   "ref": 234355,
+   "source": {
+    "file": "outputs/tables/exp1_results.json",
+    "path": "datasets.elliptic.info.n_edges"
+   },
+   "desc": "Elliptic: directed payment edges"
+  },
+  {
+   "id": "exp1.elliptic.n_features",
+   "experiment": "exp1",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "exact",
+   "ref": 165,
+   "source": {
+    "file": "outputs/tables/exp1_results.json",
+    "path": "datasets.elliptic.info.n_features"
+   },
+   "desc": "Elliptic: features used (txId and time step excluded)"
+  },
+  {
+   "id": "exp1.elliptic.n_test",
+   "experiment": "exp1",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "exact",
+   "ref": 16670,
+   "source": {
+    "file": "outputs/tables/exp1_results.json",
+    "path": "datasets.elliptic.info.n_test"
+   },
+   "desc": "Elliptic: labelled test transactions, time steps 35-49"
+  },
+  {
+   "id": "exp1.elliptic.test_illicit",
+   "experiment": "exp1",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "exact",
+   "ref": 1083,
+   "source": {
+    "file": "outputs/tables/exp1_results.json",
+    "path": "datasets.elliptic.info.test_illicit"
+   },
+   "desc": "Elliptic: illicit transactions in the test period"
+  },
+  {
+   "id": "exp1.elliptic.production_model",
+   "experiment": "exp1",
+   "rule": "exact",
+   "ref": "rf",
+   "source": {
+    "file": "outputs/tables/exp1_results.json",
+    "path": "datasets.elliptic.production"
+   },
+   "desc": "production model chosen on the validation period",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.elliptic.rule.f1_mean",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.572,
+   "tol": 0.005,
+   "source": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "elliptic",
+     "model": "rule"
+    },
+    "field": "f1_mean"
+   },
+   "desc": "Elliptic, rule baseline, illicit-class f1 (5 seeds)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.elliptic.rule.pr_auc_mean",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.6541,
+   "tol": 0.005,
+   "source": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "elliptic",
+     "model": "rule"
+    },
+    "field": "pr_auc_mean"
+   },
+   "desc": "Elliptic, rule baseline, illicit-class pr_auc (5 seeds)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.elliptic.rule.roc_auc_mean",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.8322,
+   "tol": 0.005,
+   "source": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "elliptic",
+     "model": "rule"
+    },
+    "field": "roc_auc_mean"
+   },
+   "desc": "Elliptic, rule baseline, illicit-class roc_auc (5 seeds)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.elliptic.lr.f1_mean",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.4511,
+   "tol": 0.01,
+   "source": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "elliptic",
+     "model": "lr"
+    },
+    "field": "f1_mean"
+   },
+   "desc": "Elliptic, logistic regression, illicit-class f1 (5 seeds)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.elliptic.lr.pr_auc_mean",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.4029,
+   "tol": 0.01,
+   "source": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "elliptic",
+     "model": "lr"
+    },
+    "field": "pr_auc_mean"
+   },
+   "desc": "Elliptic, logistic regression, illicit-class pr_auc (5 seeds)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.elliptic.rf.f1_mean",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.8024,
+   "tol": 0.02,
+   "source": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "elliptic",
+     "model": "rf"
+    },
+    "field": "f1_mean"
+   },
+   "desc": "Elliptic, random forest, illicit-class f1 (5 seeds)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.elliptic.rf.pr_auc_mean",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.7824,
+   "tol": 0.01,
+   "source": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "elliptic",
+     "model": "rf"
+    },
+    "field": "pr_auc_mean"
+   },
+   "desc": "Elliptic, random forest, illicit-class pr_auc (5 seeds)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.elliptic.rf.roc_auc_mean",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.9133,
+   "tol": 0.01,
+   "source": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "elliptic",
+     "model": "rf"
+    },
+    "field": "roc_auc_mean"
+   },
+   "desc": "Elliptic, random forest, illicit-class roc_auc (5 seeds)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.elliptic.xgb.f1_mean",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.6627,
+   "tol": 0.03,
+   "source": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "elliptic",
+     "model": "xgb"
+    },
+    "field": "f1_mean"
+   },
+   "desc": "Elliptic, XGBoost, illicit-class f1 (5 seeds)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.elliptic.xgb.pr_auc_mean",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.7876,
+   "tol": 0.015,
+   "source": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "elliptic",
+     "model": "xgb"
+    },
+    "field": "pr_auc_mean"
+   },
+   "desc": "Elliptic, XGBoost, illicit-class pr_auc (5 seeds)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.elliptic.xgb.roc_auc_mean",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.9212,
+   "tol": 0.015,
+   "source": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "elliptic",
+     "model": "xgb"
+    },
+    "field": "roc_auc_mean"
+   },
+   "desc": "Elliptic, XGBoost, illicit-class roc_auc (5 seeds)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.elliptic.sage.f1_mean",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.5444,
+   "tol": 0.05,
+   "source": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "elliptic",
+     "model": "sage"
+    },
+    "field": "f1_mean"
+   },
+   "desc": "Elliptic, GraphSAGE, illicit-class f1 (5 seeds)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.elliptic.sage.pr_auc_mean",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.4564,
+   "tol": 0.06,
+   "source": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "elliptic",
+     "model": "sage"
+    },
+    "field": "pr_auc_mean"
+   },
+   "desc": "Elliptic, GraphSAGE, illicit-class pr_auc (5 seeds)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.elliptic.sage.roc_auc_mean",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.9065,
+   "tol": 0.02,
+   "source": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "elliptic",
+     "model": "sage"
+    },
+    "field": "roc_auc_mean"
+   },
+   "desc": "Elliptic, GraphSAGE, illicit-class roc_auc (5 seeds)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.elliptic.gat.f1_mean",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.5028,
+   "tol": 0.05,
+   "source": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "elliptic",
+     "model": "gat"
+    },
+    "field": "f1_mean"
+   },
+   "desc": "Elliptic, GAT, illicit-class f1 (5 seeds)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.elliptic.gat.pr_auc_mean",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.411,
+   "tol": 0.06,
+   "source": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "elliptic",
+     "model": "gat"
+    },
+    "field": "pr_auc_mean"
+   },
+   "desc": "Elliptic, GAT, illicit-class pr_auc (5 seeds)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.elliptic.hybrid.f1_mean",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.5553,
+   "tol": 0.05,
+   "source": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "elliptic",
+     "model": "hybrid"
+    },
+    "field": "f1_mean"
+   },
+   "desc": "Elliptic, GraphSAGE embedding + XGBoost, illicit-class f1 (5 seeds)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.elliptic.hybrid.pr_auc_mean",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.5591,
+   "tol": 0.06,
+   "source": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "elliptic",
+     "model": "hybrid"
+    },
+    "field": "pr_auc_mean"
+   },
+   "desc": "Elliptic, GraphSAGE embedding + XGBoost, illicit-class pr_auc (5 seeds)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.claim.rf_f1_above_rule",
+   "experiment": "exp1",
+   "rule": "compare",
+   "op": ">",
+   "source": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "elliptic",
+     "model": "rf"
+    },
+    "field": "f1_mean"
+   },
+   "right": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "elliptic",
+     "model": "rule"
+    },
+    "field": "f1_mean"
+   },
+   "desc": "claim: random forest outranks rule baseline on Elliptic illicit-class F1",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.claim.rf_f1_above_lr",
+   "experiment": "exp1",
+   "rule": "compare",
+   "op": ">",
+   "source": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "elliptic",
+     "model": "rf"
+    },
+    "field": "f1_mean"
+   },
+   "right": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "elliptic",
+     "model": "lr"
+    },
+    "field": "f1_mean"
+   },
+   "desc": "claim: random forest outranks logistic regression on Elliptic illicit-class F1",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.claim.rf_f1_above_xgb",
+   "experiment": "exp1",
+   "rule": "compare",
+   "op": ">",
+   "source": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "elliptic",
+     "model": "rf"
+    },
+    "field": "f1_mean"
+   },
+   "right": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "elliptic",
+     "model": "xgb"
+    },
+    "field": "f1_mean"
+   },
+   "desc": "claim: random forest outranks XGBoost on Elliptic illicit-class F1",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.claim.rf_f1_above_sage",
+   "experiment": "exp1",
+   "rule": "compare",
+   "op": ">",
+   "source": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "elliptic",
+     "model": "rf"
+    },
+    "field": "f1_mean"
+   },
+   "right": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "elliptic",
+     "model": "sage"
+    },
+    "field": "f1_mean"
+   },
+   "desc": "claim: random forest outranks GraphSAGE on Elliptic illicit-class F1",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.claim.rf_f1_above_gat",
+   "experiment": "exp1",
+   "rule": "compare",
+   "op": ">",
+   "source": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "elliptic",
+     "model": "rf"
+    },
+    "field": "f1_mean"
+   },
+   "right": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "elliptic",
+     "model": "gat"
+    },
+    "field": "f1_mean"
+   },
+   "desc": "claim: random forest outranks GAT on Elliptic illicit-class F1",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.claim.rf_f1_above_hybrid",
+   "experiment": "exp1",
+   "rule": "compare",
+   "op": ">",
+   "source": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "elliptic",
+     "model": "rf"
+    },
+    "field": "f1_mean"
+   },
+   "right": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "elliptic",
+     "model": "hybrid"
+    },
+    "field": "f1_mean"
+   },
+   "desc": "claim: random forest outranks GraphSAGE embedding + XGBoost on Elliptic illicit-class F1",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.elliptic.review_reduction_at_recall_0_9",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.534,
+   "tol": 0.03,
+   "source": {
+    "file": "outputs/tables/exp1_results.json",
+    "path": "datasets.elliptic.business.review_reduction_at_recall_0_9.0"
+   },
+   "desc": "Elliptic: manual-review reduction vs rule baseline at recall 0.9",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.elliptic.leakage_at_rmax",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.284,
+   "tol": 0.02,
+   "source": {
+    "file": "outputs/tables/exp1_results.json",
+    "path": "datasets.elliptic.business.leakage_at_rmax.0"
+   },
+   "desc": "Elliptic: share of illicit transactions with R < 60",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.elliptic.stp_at_rmax",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.951,
+   "tol": 0.01,
+   "source": {
+    "file": "outputs/tables/exp1_results.json",
+    "path": "datasets.elliptic.business.stp_at_rmax.0"
+   },
+   "desc": "Elliptic: straight-through share (R < 60), labelled test set",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.elliptic.precision_at_rmax",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.95,
+   "tol": 0.03,
+   "source": {
+    "file": "outputs/tables/exp1_results.json",
+    "path": "datasets.elliptic.business.precision_at_rmax.0"
+   },
+   "desc": "Elliptic: illicit share among R >= 60",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.elliptic.leakage_pre43",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.155,
+   "tol": 0.02,
+   "source": {
+    "file": "outputs/tables/exp1_results.json",
+    "path": "datasets.elliptic.decomp.leakage_pre43.0"
+   },
+   "desc": "Elliptic: leakage before time step 43",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.elliptic.review_reduction_pre43_at_recall_0_9",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.768,
+   "tol": 0.03,
+   "source": {
+    "file": "outputs/tables/exp1_results.json",
+    "path": "datasets.elliptic.decomp.review_reduction_pre43_at_recall_0_9.0"
+   },
+   "desc": "Elliptic: review reduction before time step 43, recall 0.9",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.synthetic.n_nodes",
+   "experiment": "exp1",
+   "rule": "exact",
+   "ref": 67931,
+   "source": {
+    "file": "outputs/tables/exp1_results.json",
+    "path": "datasets.synthetic.info.n_nodes"
+   },
+   "desc": "synthetic graph size, seed 20261113",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.synthetic.n_edges",
+   "experiment": "exp1",
+   "rule": "exact",
+   "ref": 381164,
+   "source": {
+    "file": "outputs/tables/exp1_results.json",
+    "path": "datasets.synthetic.info.n_edges"
+   },
+   "desc": "synthetic graph size, seed 20261113",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.synthetic.n_features",
+   "experiment": "exp1",
+   "rule": "exact",
+   "ref": 28,
+   "source": {
+    "file": "outputs/tables/exp1_results.json",
+    "path": "datasets.synthetic.info.n_features"
+   },
+   "desc": "synthetic graph size, seed 20261113",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.synthetic.hop2plus_recall.rule",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.1579,
+   "tol": 0.03,
+   "source": {
+    "file": "outputs/tables/exp1_typology_recall.csv",
+    "row": {
+     "dataset": "synthetic",
+     "model": "rule",
+     "typology": "sanctions_2plus"
+    },
+    "field": "recall_mean"
+   },
+   "desc": "synthetic graph, 2-3 hop sanctions relay recall, rule baseline (38 positives)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.synthetic.hop2plus_recall.xgb",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.4158,
+   "tol": 0.08,
+   "source": {
+    "file": "outputs/tables/exp1_typology_recall.csv",
+    "row": {
+     "dataset": "synthetic",
+     "model": "xgb",
+     "typology": "sanctions_2plus"
+    },
+    "field": "recall_mean"
+   },
+   "desc": "synthetic graph, 2-3 hop sanctions relay recall, XGBoost (38 positives)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.synthetic.hop2plus_recall.sage",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.9368,
+   "tol": 0.08,
+   "source": {
+    "file": "outputs/tables/exp1_typology_recall.csv",
+    "row": {
+     "dataset": "synthetic",
+     "model": "sage",
+     "typology": "sanctions_2plus"
+    },
+    "field": "recall_mean"
+   },
+   "desc": "synthetic graph, 2-3 hop sanctions relay recall, GraphSAGE (38 positives)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.synthetic.hop2plus_recall.hybrid",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.9632,
+   "tol": 0.06,
+   "source": {
+    "file": "outputs/tables/exp1_typology_recall.csv",
+    "row": {
+     "dataset": "synthetic",
+     "model": "hybrid",
+     "typology": "sanctions_2plus"
+    },
+    "field": "recall_mean"
+   },
+   "desc": "synthetic graph, 2-3 hop sanctions relay recall, GraphSAGE embedding + XGBoost (38 positives)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.claim.hybrid_hop_recall_above_xgb",
+   "experiment": "exp1",
+   "rule": "compare",
+   "op": ">",
+   "source": {
+    "file": "outputs/tables/exp1_typology_recall.csv",
+    "row": {
+     "dataset": "synthetic",
+     "model": "hybrid",
+     "typology": "sanctions_2plus"
+    },
+    "field": "recall_mean"
+   },
+   "right": {
+    "file": "outputs/tables/exp1_typology_recall.csv",
+    "row": {
+     "dataset": "synthetic",
+     "model": "xgb",
+     "typology": "sanctions_2plus"
+    },
+    "field": "recall_mean"
+   },
+   "desc": "claim: GraphSAGE embedding + XGBoost outranks the tabular production model (XGBoost) on 2-3 hop exposure",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.claim.sage_hop_recall_above_xgb",
+   "experiment": "exp1",
+   "rule": "compare",
+   "op": ">",
+   "source": {
+    "file": "outputs/tables/exp1_typology_recall.csv",
+    "row": {
+     "dataset": "synthetic",
+     "model": "sage",
+     "typology": "sanctions_2plus"
+    },
+    "field": "recall_mean"
+   },
+   "right": {
+    "file": "outputs/tables/exp1_typology_recall.csv",
+    "row": {
+     "dataset": "synthetic",
+     "model": "xgb",
+     "typology": "sanctions_2plus"
+    },
+    "field": "recall_mean"
+   },
+   "desc": "claim: GraphSAGE outranks the tabular production model (XGBoost) on 2-3 hop exposure",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.synthetic.hybrid.f1_mean",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.9376,
+   "tol": 0.02,
+   "source": {
+    "file": "outputs/tables/table_4_1_ai_metrics.csv",
+    "row": {
+     "dataset": "synthetic",
+     "model": "hybrid"
+    },
+    "field": "f1_mean"
+   },
+   "desc": "synthetic graph, hybrid F1",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.credit.selected_model",
+   "experiment": "exp1",
+   "rule": "exact",
+   "ref": "lr",
+   "source": {
+    "file": "outputs/tables/exp1_results.json",
+    "path": "credit.best"
+   },
+   "desc": "scorecard selected on validation AUC",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.credit.auc",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.686,
+   "tol": 0.01,
+   "source": {
+    "file": "outputs/tables/exp1_results.json",
+    "path": "credit.summary.lr.auc.0"
+   },
+   "desc": "credit scorecard: test AUC",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.credit.approval_rate",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.772,
+   "tol": 0.03,
+   "source": {
+    "file": "outputs/tables/exp1_results.json",
+    "path": "credit.summary.lr.approval_rate.0"
+   },
+   "desc": "credit scorecard: approval share at S >= 600",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.credit.default_rate_approved",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.0263,
+   "tol": 0.005,
+   "source": {
+    "file": "outputs/tables/exp1_results.json",
+    "path": "credit.summary.lr.default_rate_approved.0"
+   },
+   "desc": "credit scorecard: default rate, approved",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp1.credit.default_rate_rejected",
+   "experiment": "exp1",
+   "rule": "abs",
+   "ref": 0.0819,
+   "tol": 0.01,
+   "source": {
+    "file": "outputs/tables/exp1_results.json",
+    "path": "credit.summary.lr.default_rate_rejected.0"
+   },
+   "desc": "credit scorecard: default rate, rejected",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp2.n_constraints",
+   "experiment": "exp2",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "exact",
+   "ref": 37796,
+   "source": {
+    "file": "outputs/tables/exp2_results.json",
+    "path": "circuit.n_constraints"
+   },
+   "desc": "R1CS constraints"
+  },
+  {
+   "id": "exp2.nonlinear_constraints",
+   "experiment": "exp2",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "exact",
+   "ref": 27064,
+   "source": {
+    "file": "outputs/tables/exp2_results.json",
+    "path": "circuit.nonlinear_constraints"
+   },
+   "desc": "non-linear constraints"
+  },
+  {
+   "id": "exp2.n_wires",
+   "experiment": "exp2",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "exact",
+   "ref": 37804,
+   "source": {
+    "file": "outputs/tables/exp2_results.json",
+    "path": "circuit.n_wires"
+   },
+   "desc": "wires"
+  },
+  {
+   "id": "exp2.n_public",
+   "experiment": "exp2",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "exact",
+   "ref": 8,
+   "source": {
+    "file": "outputs/tables/exp2_results.json",
+    "path": "circuit.n_public"
+   },
+   "desc": "public inputs"
+  },
+  {
+   "id": "exp2.n_private",
+   "experiment": "exp2",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "exact",
+   "ref": 39,
+   "source": {
+    "file": "outputs/tables/exp2_results.json",
+    "path": "circuit.n_private"
+   },
+   "desc": "private inputs"
+  },
+  {
+   "id": "exp2.proof_bytes",
+   "experiment": "exp2",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "exact",
+   "ref": 256,
+   "source": {
+    "file": "outputs/tables/exp2_results.json",
+    "path": "bench.proof_bytes"
+   },
+   "desc": "proof size, bytes"
+  },
+  {
+   "id": "exp2.verify_gas_formula",
+   "experiment": "exp2",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "exact",
+   "ref": 264980,
+   "source": {
+    "file": "outputs/tables/exp2_results.json",
+    "path": "gas.verify_gas_formula"
+   },
+   "desc": "verifyProof gas, formula 207,700 + 7,160 l"
+  },
+  {
+   "id": "exp2.settle_tx_gas_est",
+   "experiment": "exp2",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "exact",
+   "ref": 313080,
+   "source": {
+    "file": "outputs/tables/exp2_results.json",
+    "path": "gas.settle_tx_gas_est"
+   },
+   "desc": "settlement transaction gas, formula"
+  },
+  {
+   "id": "exp2.zkey_verify",
+   "experiment": "exp2",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "true",
+   "source": {
+    "file": "outputs/tables/exp2_results.json",
+    "path": "setup.zkey_verify_ok"
+   },
+   "desc": "three-party phase-2 zkey verifies against r1cs and ptau"
+  },
+  {
+   "id": "exp2.regulator_decrypt",
+   "experiment": "exp2",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "true",
+   "source": {
+    "file": "outputs/tables/exp2_results.json",
+    "path": "regulator_decrypt_ok"
+   },
+   "desc": "regulator key recovers tax id and amount"
+  },
+  {
+   "id": "exp2.negative_tests_rejected",
+   "experiment": "exp2",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "exact",
+   "ref": 7,
+   "source": {
+    "file": "outputs/tables/exp2_results.json",
+    "path": "negative",
+    "agg": "count_true:pass"
+   },
+   "desc": "adversarial witnesses rejected (7 cases)"
+  },
+  {
+   "id": "exp2.negative_tests_total",
+   "experiment": "exp2",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "exact",
+   "ref": 7,
+   "source": {
+    "file": "outputs/tables/exp2_results.json",
+    "path": "negative",
+    "agg": "len"
+   },
+   "desc": "adversarial cases executed"
+  },
+  {
+   "id": "exp2.timed_runs",
+   "experiment": "exp2",
+   "rule": "exact",
+   "ref": 30,
+   "source": {
+    "file": "outputs/tables/exp2_results.json",
+    "path": "bench.prove.n"
+   },
+   "desc": "timed proofs (warm-up excluded)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp2.zkey_mb",
+   "experiment": "exp2",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "abs",
+   "ref": 19.56,
+   "tol": 0.1,
+   "source": {
+    "file": "outputs/tables/exp2_results.json",
+    "path": "setup.zkey_mb"
+   },
+   "desc": "proving key size, MB"
+  },
+  {
+   "id": "exp2.witness_ms_median",
+   "experiment": "exp2",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "info",
+   "ref": 134.41,
+   "unit": "ms",
+   "source": {
+    "file": "outputs/tables/exp2_results.json",
+    "path": "bench.witness.median"
+   },
+   "desc": "witness time, median"
+  },
+  {
+   "id": "exp2.prove_ms_median",
+   "experiment": "exp2",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "info",
+   "ref": 434.07,
+   "unit": "ms",
+   "source": {
+    "file": "outputs/tables/exp2_results.json",
+    "path": "bench.prove.median"
+   },
+   "desc": "prove time, median"
+  },
+  {
+   "id": "exp2.verify_ms_median",
+   "experiment": "exp2",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "info",
+   "ref": 18.89,
+   "unit": "ms",
+   "source": {
+    "file": "outputs/tables/exp2_results.json",
+    "path": "bench.verify.median"
+   },
+   "desc": "verify time, median"
+  },
+  {
+   "id": "exp4.elliptic.prauc_diff",
+   "experiment": "exp4",
+   "rule": "abs",
+   "ref": 0.128,
+   "tol": 0.01,
+   "source": {
+    "file": "outputs/tables/exp4_bootstrap_ci.json",
+    "path": "elliptic.prauc_diff.tx.point"
+   },
+   "desc": "Elliptic: PR-AUC gain of production model over rule baseline, point estimate",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp4.elliptic.red90_rf",
+   "experiment": "exp4",
+   "rule": "abs",
+   "ref": 0.534,
+   "tol": 0.03,
+   "source": {
+    "file": "outputs/tables/exp4_bootstrap_ci.json",
+    "path": "elliptic.red90_rf.tx.point"
+   },
+   "desc": "Elliptic: review reduction at recall 0.9, point estimate",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp4.elliptic.prauc_diff.tx.ci_lo",
+   "experiment": "exp4",
+   "rule": "gt",
+   "bound": 0,
+   "source": {
+    "file": "outputs/tables/exp4_bootstrap_ci.json",
+    "path": "elliptic.prauc_diff.tx.ci_lo"
+   },
+   "desc": "Elliptic: 95% CI of PR-AUC gain excludes 0 (tx resampling)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp4.synthetic.hop_diff.tx.ci_lo",
+   "experiment": "exp4",
+   "rule": "gt",
+   "bound": 0,
+   "source": {
+    "file": "outputs/tables/exp4_bootstrap_ci.json",
+    "path": "synthetic.hop_diff_hybrid_vs_rule.tx.ci_lo"
+   },
+   "desc": "synthetic: 95% CI of hybrid minus rule 2-3 hop recall excludes 0 (tx resampling)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp4.elliptic.prauc_diff.block.ci_lo",
+   "experiment": "exp4",
+   "rule": "gt",
+   "bound": 0,
+   "source": {
+    "file": "outputs/tables/exp4_bootstrap_ci.json",
+    "path": "elliptic.prauc_diff.block.ci_lo"
+   },
+   "desc": "Elliptic: 95% CI of PR-AUC gain excludes 0 (block resampling)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp4.synthetic.hop_diff.block.ci_lo",
+   "experiment": "exp4",
+   "rule": "gt",
+   "bound": 0,
+   "source": {
+    "file": "outputs/tables/exp4_bootstrap_ci.json",
+    "path": "synthetic.hop_diff_hybrid_vs_rule.block.ci_lo"
+   },
+   "desc": "synthetic: 95% CI of hybrid minus rule 2-3 hop recall excludes 0 (block resampling)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp4.synthetic.n_hop_positives",
+   "experiment": "exp4",
+   "rule": "exact",
+   "ref": 38,
+   "source": {
+    "file": "outputs/tables/exp4_bootstrap_ci.json",
+    "path": "synthetic.n_hop_positives"
+   },
+   "desc": "synthetic: 2-3 hop positives in test period",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp4.synthetic.hop_recall_hybrid",
+   "experiment": "exp4",
+   "rule": "abs",
+   "ref": 0.963,
+   "tol": 0.06,
+   "source": {
+    "file": "outputs/tables/exp4_bootstrap_ci.json",
+    "path": "synthetic.hop_recall_hybrid.tx.point"
+   },
+   "desc": "synthetic: hybrid 2-3 hop recall, point estimate",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp4.bootstrap_resamples",
+   "experiment": "exp4",
+   "rule": "exact",
+   "ref": 2000,
+   "source": {
+    "file": "outputs/tables/exp4_bootstrap_ci.json",
+    "path": "meta.B"
+   },
+   "desc": "bootstrap resamples per mode",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp4.throughput.all_proofs_valid",
+   "experiment": "exp4",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "true",
+   "source": {
+    "file": "outputs/tables/exp4_throughput.json",
+    "path": "verify.all_valid"
+   },
+   "desc": "every proof generated under load verifies"
+  },
+  {
+   "id": "exp4.throughput.proofs_per_hour_best",
+   "experiment": "exp4",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "info",
+   "ref": 15388,
+   "unit": "proofs/h",
+   "source": {
+    "file": "outputs/tables/exp4_throughput.json",
+    "path": "prove",
+    "agg": "max:proofs_per_hour"
+   },
+   "desc": "best proving throughput across concurrency levels"
+  },
+  {
+   "id": "exp4.throughput.verify_per_s",
+   "experiment": "exp4",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "info",
+   "ref": 86.2,
+   "unit": "/s",
+   "source": {
+    "file": "outputs/tables/exp4_throughput.json",
+    "path": "verify.verify_per_s"
+   },
+   "desc": "off-chain verification throughput"
+  },
+  {
+   "id": "exp5.n_cases",
+   "experiment": "exp5",
+   "rule": "exact",
+   "ref": 120,
+   "source": {
+    "file": "outputs/tables/exp5_e2e_summary.json",
+    "path": "n_cases"
+   },
+   "desc": "cases (Elliptic test period, stratified, seed 20261203)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp5.illicit.n",
+   "experiment": "exp5",
+   "rule": "exact",
+   "ref": 30,
+   "source": {
+    "file": "outputs/tables/exp5_e2e_summary.json",
+    "path": "illicit.n"
+   },
+   "desc": "illicit cases in sample",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp5.licit.n",
+   "experiment": "exp5",
+   "rule": "exact",
+   "ref": 90,
+   "source": {
+    "file": "outputs/tables/exp5_e2e_summary.json",
+    "path": "licit.n"
+   },
+   "desc": "licit cases in sample",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp5.decisions.auto_settled",
+   "experiment": "exp5",
+   "rule": "abs",
+   "ref": 95,
+   "tol": 3,
+   "source": {
+    "file": "outputs/tables/exp5_e2e_summary.json",
+    "path": "decisions.auto_settled"
+   },
+   "desc": "settled automatically",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp5.decisions.manual_review",
+   "experiment": "exp5",
+   "rule": "abs",
+   "ref": 21,
+   "tol": 3,
+   "source": {
+    "file": "outputs/tables/exp5_e2e_summary.json",
+    "path": "decisions.manual_review"
+   },
+   "desc": "routed to manual review (R >= 60)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp5.decisions.blocked_C1_sanctions",
+   "experiment": "exp5",
+   "rule": "abs",
+   "ref": 4,
+   "tol": 2,
+   "source": {
+    "file": "outputs/tables/exp5_e2e_summary.json",
+    "path": "decisions.blocked_C1_sanctions"
+   },
+   "desc": "rejected by sanctions non-membership (C1)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp5.illicit.auto_settled",
+   "experiment": "exp5",
+   "rule": "abs",
+   "ref": 5,
+   "tol": 3,
+   "source": {
+    "file": "outputs/tables/exp5_e2e_summary.json",
+    "path": "illicit.auto_settled"
+   },
+   "desc": "illicit cases settled (leakage)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp5.licit.auto_settled",
+   "experiment": "exp5",
+   "rule": "abs",
+   "ref": 90,
+   "tol": 2,
+   "source": {
+    "file": "outputs/tables/exp5_e2e_summary.json",
+    "path": "licit.auto_settled"
+   },
+   "desc": "licit cases settled",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp5.finance.eligible_and_financed",
+   "experiment": "exp5",
+   "rule": "abs",
+   "ref": 80,
+   "tol": 4,
+   "source": {
+    "file": "outputs/tables/exp5_e2e_summary.json",
+    "path": "finance.eligible_and_financed"
+   },
+   "desc": "financed (S >= 600)",
+   "profiles": [
+    "full"
+   ]
+  },
+  {
+   "id": "exp5.decisions.blocked_other",
+   "experiment": "exp5",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "exact",
+   "ref": 0,
+   "source": {
+    "file": "outputs/tables/exp5_e2e_summary.json",
+    "path": "decisions.blocked_other"
+   },
+   "desc": "rejected for any reason other than C1"
+  },
+  {
+   "id": "exp5.decisions.offchain_verify_failed",
+   "experiment": "exp5",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "exact",
+   "ref": 0,
+   "source": {
+    "file": "outputs/tables/exp5_e2e_summary.json",
+    "path": "decisions.offchain_verify_failed"
+   },
+   "desc": "valid proofs failing off-chain verification"
+  },
+  {
+   "id": "exp5.onchain_tests_passed",
+   "experiment": "exp5",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "exact",
+   "ref": 8,
+   "source": {
+    "file": "outputs/tables/exp5_e2e_summary.json",
+    "path": "onchain_tests",
+    "agg": "count_true:ok"
+   },
+   "desc": "on-chain tests with expected outcome (7 attacks, 1 control)"
+  },
+  {
+   "id": "exp5.onchain_tests_total",
+   "experiment": "exp5",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "exact",
+   "ref": 8,
+   "source": {
+    "file": "outputs/tables/exp5_e2e_summary.json",
+    "path": "onchain_tests",
+    "agg": "len"
+   },
+   "desc": "on-chain tests executed"
+  },
+  {
+   "id": "exp5.c3_demo_rejected_by_range_proof",
+   "experiment": "exp5",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "true",
+   "source": {
+    "file": "outputs/tables/exp5_e2e_summary.json",
+    "path": "c3_rejection_demo",
+    "agg": "all_startswith:rejected@C3"
+   },
+   "desc": "high-risk cases forced through the prover fail at the range constraint C3"
+  },
+  {
+   "id": "exp5.regulator_decrypt",
+   "experiment": "exp5",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "true",
+   "source": {
+    "file": "outputs/tables/exp5_e2e_summary.json",
+    "path": "regulator_decrypt.ok"
+   },
+   "desc": "regulator decrypts tax id and amount"
+  },
+  {
+   "id": "exp5.gas.verifyProof",
+   "experiment": "exp5",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "rel",
+   "ref": 263595,
+   "tol": 0.005,
+   "source": {
+    "file": "outputs/tables/exp5_e2e_summary.json",
+    "path": "gas.verifyProof_estimate"
+   },
+   "desc": "verifyProof gas on local EVM (Cancun)"
+  },
+  {
+   "id": "exp5.gas.settle_median",
+   "experiment": "exp5",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "rel",
+   "ref": 325930,
+   "tol": 0.002,
+   "source": {
+    "file": "outputs/tables/exp5_e2e_summary.json",
+    "path": "gas.settle_median"
+   },
+   "desc": "settlement transaction gas, median of receipts"
+  },
+  {
+   "id": "exp5.latency.end_to_end_median",
+   "experiment": "exp5",
+   "profiles": [
+    "full",
+    "quick"
+   ],
+   "rule": "info",
+   "ref": 615.6,
+   "unit": "ms",
+   "source": {
+    "file": "outputs/tables/exp5_e2e_summary.json",
+    "path": "latency_ms_median.end_to_end"
+   },
+   "desc": "end-to-end latency, median"
+  }
+ ]
+}

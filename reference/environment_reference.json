@@ -1,0 +1,12 @@
+{
+ "hardware": "AMD Ryzen 9 9950X (16 cores / 32 threads), 30 GB RAM, no GPU, Ubuntu 22.04",
+ "python": {"python": "3.10.12", "numpy": "2.2.6", "scikit-learn": "1.7.2", "xgboost": "3.2.0", "torch": "2.14.1+cpu"},
+ "python_modules": {"numpy": "numpy", "pandas": "pandas", "sklearn": "scikit-learn", "scipy": "scipy",
+                    "matplotlib": "matplotlib", "joblib": "joblib", "xgboost": "xgboost", "torch": "torch"},
+ "python_required": ["numpy", "pandas", "scikit-learn", "scipy", "matplotlib", "joblib", "xgboost", "torch"],
+ "node": {"node": "20.20.2"},
+ "tools": {"circom": "2.2.3"},
+ "node_packages": {"snarkjs": "0.7.6", "circomlib": "2.0.5", "circomlibjs": "0.1.7",
+                   "hardhat": "2.22.17", "ethers": "6.13.4", "@nomicfoundation/hardhat-ethers": "3.0.8"},
+ "solidity": "solc 0.8.24, optimizer 200 runs, evmVersion cancun (Hardhat Network, Cancun hardfork)"
+}

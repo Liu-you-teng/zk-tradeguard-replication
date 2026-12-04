@@ -1,0 +1,14 @@
+{
+  "name": "zk-tradeguard-exp5-integration",
+  "private": true,
+  "description": "ZK-TradeGuard exp5: AI oracle, Groth16 proof and settlement contract, end to end",
+  "scripts": {
+    "prepare-verifier": "cp ../exp2_groth16_circuit/Verifier.sol contracts/Groth16Verifier.sol",
+    "e2e": "npm run prepare-verifier && npx hardhat run run_exp5_e2e.js"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "3.0.8",
+    "ethers": "6.13.4",
+    "hardhat": "2.22.17"
+  }
+}

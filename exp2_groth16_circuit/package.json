@@ -1,0 +1,14 @@
+{
+  "name": "zk-tradeguard-exp2-groth16",
+  "private": true,
+  "description": "ZK-TradeGuard exp2: Groth16 circuit benchmark; exp4.2: proof throughput",
+  "scripts": {
+    "bench": "node run_exp2_benchmark.js",
+    "throughput": "node run_exp4_throughput.js"
+  },
+  "dependencies": {
+    "circomlib": "2.0.5",
+    "circomlibjs": "0.1.7",
+    "snarkjs": "0.7.6"
+  }
+}

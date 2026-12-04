@@ -1,0 +1,13 @@
+# Python packages for exp1, exp4.1 and exp5 (CPU only).
+# Pinned versions are those of the reference machine; pandas, scipy, matplotlib and joblib
+# were not pinned there and are listed with lower bounds.
+numpy==2.2.6
+scikit-learn==1.7.2
+xgboost==3.2.0
+pandas>=2.0
+scipy>=1.11
+matplotlib>=3.8
+joblib>=1.3
+# PyTorch CPU build (install separately):
+#   python3 -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+# Reference machine: torch 2.14.1+cpu
