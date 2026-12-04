@@ -28,6 +28,8 @@ exp5_integration/cache/
 exp5_integration/artifacts/
 exp5_integration/req.json
 exp5_integration/resp.json
+exp5_integration/req_testnet.json
+exp5_integration/resp_testnet.json
 exp5_integration/contracts/Groth16Verifier.sol
 
 # local secrets must never enter the repository

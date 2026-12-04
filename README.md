@@ -46,6 +46,7 @@ cd zk-tradeguard-replication
 | exp4.1 | exp1 主要結果的統計不確定性 | 成對 bootstrap 2,000 次，逐筆與依時間步整塊兩種重抽 | exp1 測試期預測值 | 9 |
 | exp4.2 | 證明產生與驗證的系統容量 | 並行 1、2、4、8 個行程同時產生證明 | exp2 金鑰 | 3 |
 | exp5 | AI Oracle、零知識證明、鏈上清算串接後的實際行為 | Oracle 簽章、witness 組裝、Groth16 證明、Hardhat 本機 EVM（Cancun）清算與融資合約、7 種鏈上攻擊加 1 組對照、監理解密 | Elliptic 測試期分層抽樣 120 筆（非法 30 筆）配合成企業 | 18 |
+| exp7 | 同一份合約在公開網路上的實際 gas、手續費與確認時間 | 部署至 Base Sepolia 測試網（chain id 84532），20 筆端到端、7 種攻擊加 1 組對照、監理解密 | 與 exp5 相同的抽樣規則，20 筆 | 不納入一鍵重現（需測試網錢包），結果見下方「公開測試網部署」 |
 
 實驗編號沿用開發紀錄，故不連續。
 
@@ -74,7 +75,33 @@ cd zk-tradeguard-replication
 | 120 筆端到端：自動清算／人工複查／名單攔截 | 95 / 21 / 4 | `exp5.decisions.*` |
 | 鏈上攻擊全數拒絕，對照組入帳 | 7 種攻擊＋1 組對照 | `exp5.onchain_tests_passed` |
 | 每筆清算 gas（本機 EVM 收據中位數） | 325,930 | `exp5.gas.settle_median` |
+| 公開測試網：每筆清算 gas、上鏈確認時間（中位數） | 325,942；1.8 秒 | `reference/testnet_deployment.json`，可在 Basescan 查證 |
 | 端到端延遲（中位數） | 615.6 ms | `exp5.latency.end_to_end_median`（不評分） |
+
+### 公開測試網部署（實驗七）
+
+與 exp5 相同的電路、金鑰與清算合約，於 2026-12-04 部署至 Base Sepolia。所有交易可在 Basescan 查證。
+
+| 合約 | 地址 |
+|---|---|
+| Groth16Verifier | [0x9d2F2fBd04bDD95b48995A789CEB9865E9D1Fdba](https://sepolia.basescan.org/address/0x9d2F2fBd04bDD95b48995A789CEB9865E9D1Fdba) |
+| ZKTradeGuardSettlement | [0xd6e7E8E0f4874E50eD970dAFA6e99939ea18f6d1](https://sepolia.basescan.org/address/0xd6e7E8E0f4874E50eD970dAFA6e99939ea18f6d1) |
+
+| 指標 | Base Sepolia | 本機 EVM（exp5） |
+|---|---|---|
+| 鏈上交易數 | 37（部署 2、清算 17、融資 15、名單更新 2、對照 1） | — |
+| 部署 gas：Verifier／清算合約 | 485,942／634,855 | 485,942／634,855 |
+| 清算 gas 中位數（範圍） | 325,942（325,906–325,954） | 325,930 |
+| 上鏈確認時間：中位數／最長 | 1,821 ms／2,163 ms | — |
+| 每筆清算手續費中位數 | 0.00000196 ETH（其中 L1 資料費 0.00000000015 ETH） | — |
+| 攻擊測試 | 7 種全數被拒，對照組入帳 | 同左 |
+| 監理解密 | 統編與金額正確還原 | 同左 |
+
+說明：
+1. 攻擊測試中，名單更新與對照組為真實交易，其餘以 eth_call 由測試網節點執行，不上鏈。
+2. 測試網 verifyProof 266,866 為節點的 gas 估算值，估算允許少量誤差；以實際收據為準。
+3. 手續費為測試網費用，不代表主網。
+4. 自行重跑需要測試網錢包與測試幣：在 `exp5_integration/` 執行 `node make_wallet.js`（私鑰只寫入本機 `.env`，已列入 `.gitignore`），到水龍頭領取測試幣後執行 `npm run testnet:check` 與 `npm run testnet`。
 
 ## 3. 環境需求
 
@@ -167,7 +194,7 @@ cd zk-tradeguard-replication
 3. 合成帳戶圖的 2–3 跳制裁中轉為刻意設計的能力測試，正例只有 38 筆；合成資料結果屬方法驗證。
 4. Phase 2 為單機模擬三方，Powers of Tau 為本機單方產生，只能視為流程示範；正式部署應改用公開儀式檔與實際多方儀式。
 5. exp5 的制裁名單為模擬：256 個隨機地址加上樣本中 8 筆非法交易地址（假設已公告）。非法樣本 30 筆，漏放比例的抽樣誤差大。
-6. 鏈上 gas 為 Hardhat 本機 EVM（Cancun 規則）收據，非公開測試網；exp2 的 L1／L2 單筆費用為情境參數，非取樣。
+6. 一鍵重現的鏈上 gas 為 Hardhat 本機 EVM（Cancun 規則）收據；另於 Base Sepolia 測試網部署實測，清算 gas 中位數與本機相差 12 gas。測試網手續費不代表主網；exp2 的 L1／L2 單筆費用為情境參數，非取樣。
 7. 程式中的監理機關金鑰與 AI Oracle 金鑰為公開的示範金鑰，只供重現使用；正式部署時須由監理機關與銀行各自產生並保管。
 
 ## 10. 未納入本資料包的部分
@@ -189,7 +216,7 @@ env/requirements.txt            Python 套件
 exp1_ai_aml/                    實驗一
 exp2_groth16_circuit/           實驗二（含實驗四之二吞吐量測試，沿用 exp2 金鑰）
 exp4_robustness/                實驗四之一
-exp5_integration/               實驗五（Oracle、清算合約、端到端測試）
+exp5_integration/               實驗五（Oracle、清算合約、端到端測試）與實驗七（Base Sepolia 部署）
 ```
 
 ## 12. 參考文獻

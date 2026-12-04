@@ -4,7 +4,9 @@
   "description": "ZK-TradeGuard exp5: AI oracle, Groth16 proof and settlement contract, end to end",
   "scripts": {
     "prepare-verifier": "cp ../exp2_groth16_circuit/Verifier.sol contracts/Groth16Verifier.sol",
-    "e2e": "npm run prepare-verifier && npx hardhat run run_exp5_e2e.js"
+    "e2e": "npm run prepare-verifier && npx hardhat run run_exp5_e2e.js",
+    "testnet:check": "TESTNET_ARGS=\"--check $TESTNET_ARGS\" npx hardhat run --network baseSepolia run_exp7_testnet.js",
+    "testnet": "npm run prepare-verifier && npx hardhat run --network baseSepolia run_exp7_testnet.js"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-ethers": "3.0.8",

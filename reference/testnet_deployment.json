@@ -1,0 +1,57 @@
+{
+  "network": "Base Sepolia",
+  "chain_id": 84532,
+  "explorer": "https://sepolia.basescan.org",
+  "run_at": "2026-12-04T04:38:01.089Z",
+  "contracts": {
+    "verifier": "0x9d2F2fBd04bDD95b48995A789CEB9865E9D1Fdba",
+    "settlement": "0xd6e7E8E0f4874E50eD970dAFA6e99939ea18f6d1",
+    "verifier_url": "https://sepolia.basescan.org/address/0x9d2F2fBd04bDD95b48995A789CEB9865E9D1Fdba",
+    "settlement_url": "https://sepolia.basescan.org/address/0xd6e7E8E0f4874E50eD970dAFA6e99939ea18f6d1"
+  },
+  "wallet": "0x4E01B46D3891A82CD06BB74c0D7B835066b1b3Ce",
+  "model": "oracle-20261203-rf300-lr",
+  "n_cases": 20,
+  "decisions": {
+    "auto_settled": 17,
+    "manual_review": 3,
+    "blocked_C1_sanctions": 0,
+    "blocked_other": 0,
+    "offchain_verify_failed": 0
+  },
+  "financed": 15,
+  "gas": {
+    "deploy_verifier": 485942,
+    "deploy_settlement": 634855,
+    "verifyProof_estimate": 266866,
+    "settle_median": 325942,
+    "settle_min": 325906,
+    "settle_max": 325954
+  },
+  "fee_eth": {
+    "settle_median": 0.00000195579557024,
+    "settle_l1_median": 1.50497011e-10,
+    "total_spent": 0.000098793084294628
+  },
+  "confirm_ms": {
+    "settle_median": 1821.1,
+    "settle_max": 2162.6
+  },
+  "prove_ms_median": 561.5,
+  "regulator_decrypt": {
+    "ok": true,
+    "tx": "0xfd4dea704e351e034cbab139560fe8d8141325440d8d83279f957f788d7d2b27"
+  },
+  "tests": [
+    { "test": "重複提交已入帳的證明", "expect": "NullifierUsed", "ok": true, "got": "NullifierUsed" },
+    { "test": "竄改發票承諾", "expect": "InvalidProof", "ok": true, "got": "InvalidProof" },
+    { "test": "竄改證明本身（π_A）", "expect": "InvalidProof", "ok": true, "got": "InvalidProof" },
+    { "test": "自行放寬風險門檻 R_max = 80", "expect": "PolicyMismatch", "ok": true, "got": "PolicyMismatch" },
+    { "test": "非銀行帳戶呼叫清算", "expect": "NotBank", "ok": true, "got": "NotBank" },
+    { "test": "以清算證明申請融資", "expect": "PolicyMismatch", "ok": true, "got": "PolicyMismatch" },
+    { "test": "名單更新後提交舊名單證明", "expect": "PolicyMismatch", "ok": true, "got": "PolicyMismatch" },
+    { "test": "對照組：有效證明正常提交", "expect": "入帳成功", "ok": true, "got": "入帳成功", "tx": "0x7e34bdb1b76fda81b5d2644bf30982280786af065fab5c07e8bcfd677c624ef3" }
+  ],
+  "n_transactions": 37,
+  "note": "負面測試除名單更新與對照組外，以 eth_call 由 Base Sepolia 節點執行，不上鏈；制裁名單為模擬；金額與統編為隨機測試值；手續費為測試網費用，不代表主網"
+}
